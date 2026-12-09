@@ -32,6 +32,12 @@ function resetCells() {
   }
 }
 
+function findWinningLine() {
+  return WINNING_LINES.find(([a, b, c]) =>
+    board[a] && board[a] === board[b] && board[a] === board[c]
+  ) || null;
+}
+
 function placeMark(index) {
   board[index] = currentPlayer;
   const cell = boardEl.children[index];
@@ -39,8 +45,27 @@ function placeMark(index) {
   cell.classList.add(`mark-${currentPlayer}`);
   cell.disabled = true;
   cell.setAttribute("aria-label", `Square ${index + 1}, ${currentPlayer}`);
-  currentPlayer = currentPlayer === "X" ? "O" : "X";
-  statusEl.textContent = `${currentPlayer} to play`;
+
+  const winningLine = findWinningLine();
+  if (winningLine) {
+    endGame(currentPlayer, winningLine);
+  } else if (board.every(Boolean)) {
+    endGame(null, null);
+  } else {
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    statusEl.textContent = `${currentPlayer} to play`;
+  }
+}
+
+function endGame(winner, winningLine) {
+  gameOver = true;
+  if (winner) {
+    winningLine.forEach(i => boardEl.children[i].classList.add("win"));
+    statusEl.textContent = `${winner} wins!`;
+  } else {
+    statusEl.textContent = "It's a draw.";
+  }
+  for (const cell of boardEl.children) cell.disabled = true;
 }
 
 function restart() {
