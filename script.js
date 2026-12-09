@@ -1,5 +1,5 @@
-const boardEl = document.getElementById("board");
 const statusEl = document.getElementById("status");
+const restartBtn = document.getElementById("restart");
 
 let board;
 let currentPlayer;
@@ -14,14 +14,32 @@ function createCells() {
   }
 }
 
+function resetCells() {
+  for (let i = 0; i < 9; i++) {
+    const cell = boardEl.children[i];
+    cell.textContent = "";
+    cell.disabled = false;
+    cell.className = "cell";
+    cell.setAttribute("aria-label", `Square ${i + 1}, empty`);
+  }
+}
+
 function placeMark(index) {
   board[index] = currentPlayer;
   const cell = boardEl.children[index];
   cell.textContent = currentPlayer;
   cell.classList.add(`mark-${currentPlayer}`);
   cell.disabled = true;
+  cell.setAttribute("aria-label", `Square ${index + 1}, ${currentPlayer}`);
   currentPlayer = currentPlayer === "X" ? "O" : "X";
   statusEl.textContent = `${currentPlayer} to play`;
+}
+
+function restart() {
+  board = Array(9).fill(null);
+  currentPlayer = "X";
+  resetCells();
+  statusEl.textContent = "X to play";
 }
 
 boardEl.addEventListener("click", event => {
@@ -32,6 +50,7 @@ boardEl.addEventListener("click", event => {
   placeMark(index);
 });
 
-board = Array(9).fill(null);
-currentPlayer = "X";
+restartBtn.addEventListener("click", restart);
+
 createCells();
+restart();
