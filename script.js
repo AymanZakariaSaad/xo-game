@@ -7,6 +7,12 @@ const WINNING_LINES = [
 const boardEl = document.getElementById("board");
 const statusEl = document.getElementById("status");
 const restartBtn = document.getElementById("restart");
+const scoreEls = {
+  X: document.getElementById("score-x"),
+  O: document.getElementById("score-o"),
+  draw: document.getElementById("score-d")
+};
+const scores = { X: 0, O: 0, draw: 0 };
 
 let board;
 let currentPlayer;
@@ -61,11 +67,20 @@ function endGame(winner, winningLine) {
   gameOver = true;
   if (winner) {
     winningLine.forEach(i => boardEl.children[i].classList.add("win"));
+    scores[winner]++;
     statusEl.textContent = `${winner} wins!`;
   } else {
+    scores.draw++;
     statusEl.textContent = "It's a draw.";
   }
   for (const cell of boardEl.children) cell.disabled = true;
+  renderScores();
+}
+
+function renderScores() {
+  scoreEls.X.textContent = scores.X;
+  scoreEls.O.textContent = scores.O;
+  scoreEls.draw.textContent = scores.draw;
 }
 
 function restart() {
@@ -87,4 +102,5 @@ boardEl.addEventListener("click", event => {
 restartBtn.addEventListener("click", restart);
 
 createCells();
+renderScores();
 restart();
