@@ -1,8 +1,10 @@
+const boardEl = document.getElementById("board");
 const statusEl = document.getElementById("status");
 const restartBtn = document.getElementById("restart");
 
 let board;
 let currentPlayer;
+let gameOver = false;
 
 function createCells() {
   for (let i = 0; i < 9; i++) {
@@ -38,13 +40,14 @@ function placeMark(index) {
 function restart() {
   board = Array(9).fill(null);
   currentPlayer = "X";
+  gameOver = false;
   resetCells();
   statusEl.textContent = "X to play";
 }
 
 boardEl.addEventListener("click", event => {
   const cell = event.target.closest(".cell");
-  if (!cell) return;
+  if (!cell || gameOver) return;
   const index = Number(cell.dataset.index);
   if (board[index]) return; // block a used cell
   placeMark(index);
