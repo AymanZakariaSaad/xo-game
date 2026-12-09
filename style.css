@@ -22,3 +22,22 @@ h1 { margin: 0; font-size: 3rem; font-weight: 400; letter-spacing: 0.12em; }
   gap: 8px;
   aspect-ratio: 1 / 1;
 }
+
+.cell {
+  display: grid; place-items: center; padding: 0; border: 0; border-radius: 6px;
+  background: #243634; color: var(--ink); font: inherit;
+  font-size: clamp(2.5rem, 12vw, 4rem); cursor: pointer; transition: background 0.15s;
+}
+.cell:hover:not(:disabled) { background: #2d4240; }
+.cell:disabled { cursor: default; }
+.cell.mark-X { color: #f2a65a; }
+.cell.mark-O { color: #7fd1c4; }
+.cell:focus-visible, .restart:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.restart {
+  margin-top: 1.5rem; padding: 0.6rem 1.6rem; border: 1px solid #8fa19c; border-radius: 999px;
+  background: transparent; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer;
+}
+.restart:hover { background: var(--ink); color: var(--bg); }
+
+@media (prefers-reduced-motion: reduce) { .cell { transition: none; } }
